@@ -9,7 +9,7 @@ A calm word game for iPad. Swipe letters to fill in the crossword. No ads, coins
 
 ## Build
 
-Needs Xcode 16+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Built with Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 xcodegen
