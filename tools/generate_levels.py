@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Fernword/Resources/levels.json from SCOWL word lists.
+"""Generate public/levels.json from SCOWL word lists.
 
-Usage: generate_levels.py <scowl>/final Fernword/Resources/levels.json
+Usage: generate_levels.py <scowl>/final public/levels.json
 Deterministic: the same lists always give the same levels.
 """
 import json

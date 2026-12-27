@@ -1,0 +1,8 @@
+{
+  "name": "Fernword",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#215c40",
+  "theme_color": "#215c40",
+  "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}

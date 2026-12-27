@@ -1,0 +1,139 @@
+:root {
+  --fern: #215c40;
+  --cream: #fcf7e6;
+  --honey: #fac454;
+  --wheel: min(42dvh, 100vw - 48px, 480px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+/* A game, not a page: no scrolling or text selection. */
+html, body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fern);
+  color: var(--cream);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scenery { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#title {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #0006;
+}
+
+main {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 48px) 24px calc(env(safe-area-inset-bottom) + 24px);
+}
+
+#board { flex: 1; min-height: 0; container-type: size; display: grid; place-content: center; }
+
+#cells {
+  --side: min(100cqw / var(--columns), 100cqh / var(--rows), 88px);
+  display: grid;
+  grid-template: repeat(var(--rows), var(--side)) / repeat(var(--columns), var(--side));
+}
+
+.cell {
+  margin: 4%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #ffffffb3;
+  border-radius: 18%;
+  background: #ffffff59;
+  color: var(--fern);
+  font-size: calc(var(--side) * 0.6);
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.cell.revealed { background: var(--cream); animation: pop 0.35s; }
+
+#controls { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+
+#word {
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 26px;
+  background: var(--cream);
+  color: var(--fern);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 52px;
+}
+#word:empty { visibility: hidden; }
+#word.bonus, #word.repeated { background: var(--honey); }
+#word.wrong { background: #ffffff99; animation: shake 0.35s; }
+
+#wheel {
+  position: relative;
+  width: var(--wheel);
+  height: var(--wheel);
+  border-radius: 50%;
+  border: 2px solid #ffffff59;
+  background: #215c408c;
+}
+#wheel > svg { position: absolute; inset: 0; overflow: visible; }
+#line { fill: none; stroke: var(--honey); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.tile {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: calc(var(--wheel) * 0.16);
+  font-weight: 800;
+  transition: left 0.4s, top 0.4s;
+}
+.tile.selected { background: var(--honey); color: var(--fern); }
+
+#done { position: absolute; inset: 0; display: none; place-content: center; font-size: calc(var(--wheel) * 0.2); animation: pop 0.4s; }
+.complete #done { display: grid; }
+.complete #tiles { display: none; }
+
+button {
+  position: absolute;
+  bottom: 0;
+  width: 68px;
+  height: 68px;
+  padding: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 2px 6px #0004;
+}
+button:active { scale: 0.92; }
+button svg { display: block; fill: none; stroke: var(--fern); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#shuffle { left: 0; }
+#hint { right: 0; }
+
+@media (orientation: landscape) {
+  :root { --wheel: min(42vw, 100dvh - 140px, 480px); }
+  main { flex-direction: row; gap: 24px; }
+}
+
+@media (max-width: 500px), (max-height: 500px) {
+  button { width: 52px; height: 52px; padding: 15px; }
+}
+
+@keyframes pop { from { scale: 0.5; } 60% { scale: 1.12; } }
+@keyframes shake { 20%, 60% { translate: 10px; } 40%, 80% { translate: -10px; } }

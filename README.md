@@ -1,40 +1,31 @@
 # Fernword
 
-A calm word game for iPad. Swipe letters to fill in the crossword. No ads, coins, accounts, tracking, or network.
+A calm word game, made for iPad. Swipe letters to fill in the crossword. No ads, coins, accounts, or tracking.
+
+**Play:** https://fernword.vercel.app
+
+For full screen on iPad, open it in Safari and choose Share → Add to Home Screen.
 
 - 1,000 levels, from three letters to seven
 - Free, unlimited hints
 - Opens on your current level and moves on when you finish it
-- Portrait, landscape, and VoiceOver
+- Works offline after the first visit; progress stays on your device
 
-## Build
+## Develop
 
-Built with Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Plain HTML, CSS, and JavaScript with no build step. Pushing to `main` deploys to Vercel.
 
 ```sh
-xcodegen
-open Fernword.xcodeproj
+npx serve public
+node --test
 ```
 
-To run it on your own iPad, set `DEVELOPMENT_TEAM` and the bundle ID in `project.yml`.
-
-## Regenerate
+To regenerate the levels, download [SCOWL](http://wordlist.aspell.net) and run:
 
 ```sh
-python3 tools/generate_levels.py path/to/scowl-2020.12.07/final Fernword/Resources/levels.json
-swift tools/make_icon.swift Fernword/Assets.xcassets/AppIcon.appiconset/icon.png
-```
-
-## Release
-
-Raise `CURRENT_PROJECT_VERSION` in `project.yml`, then:
-
-```sh
-xcodegen
-xcodebuild archive -scheme Fernword -destination 'generic/platform=iOS' -archivePath build/Fernword.xcarchive -allowProvisioningUpdates
-xcodebuild -exportArchive -archivePath build/Fernword.xcarchive -exportOptionsPlist ExportOptions.plist -allowProvisioningUpdates
+python3 tools/generate_levels.py path/to/scowl-2020.12.07/final public/levels.json
 ```
 
 ## License
 
-Code is [MIT](LICENSE). Words come from [SCOWL](http://wordlist.aspell.net) under [its own license](Fernword/Resources/SCOWL-LICENSE.txt).
+Code is [MIT](LICENSE). Words come from SCOWL under [its own license](public/SCOWL-LICENSE.txt).

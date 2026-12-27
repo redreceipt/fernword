@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fernword</title>
+  <meta name="description" content="A calm word game with no ads.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="scenery" aria-hidden="true"></canvas>
+  <h1 id="title"></h1>
+  <main>
+    <div id="board"><div id="cells" role="img"></div></div>
+    <div id="controls">
+      <output id="word"></output>
+      <div id="wheel">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><polyline id="line"></polyline></svg>
+        <div id="tiles"></div>
+        <strong id="done">Lovely!</strong>
+        <button id="shuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 6 10 11 10h4M3 17h3c1.7 0 3-1.2 4-2.7M13.5 9.2C14.4 7.9 15.5 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+        </button>
+        <button id="hint" aria-label="Hint">
+          <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15c0-2-2.5-3-2.5-6a6 6 0 0 1 12 0c0 3-2.5 4-2.5 6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
